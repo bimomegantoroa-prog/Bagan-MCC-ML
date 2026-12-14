@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ML Bracket</title>
+<meta name="claude:search" content="Bagan turnamen Mobile Legends bergaya YouTube dengan sidebar, kolom pencarian dan chip filter. Ada bagan knockout, 16 besar, 8 besar, upper dan lower bracket, grand final, daftar tim berbentuk kartu video, dan daftar hasil. Nama tim dan skor bisa diisi dan tersimpan di browser.">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--sf:#f2f2f2;--s2:#e5e5e5;--tx:#0f0f0f;--mu:#606060;--bd:#d9d9d9;--rd:#f00;--bl:#065fd4;--wn:#e8f0fe;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0f0f;--sf:#1f1f1f;--s2:#2d2d2d;--tx:#f1f1f1;--mu:#aaa;--bd:#3f3f3f;--bl:#3ea6ff;--wn:#10304f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f0f0f;--sf:#1f1f1f;--s2:#2d2d2d;--tx:#f1f1f1;--mu:#aaa;--bd:#3f3f3f;--bl:#3ea6ff;--wn:#10304f;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 14px/1.4 "Roboto",Arial,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+#hd{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 16px;background:var(--bg);z-index:20}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:21}
+.ib{width:40px;height:40px;border-radius:50%;border:0;background:transparent;font-size:19px}.ib:hover{background:var(--s2)}
+.lg{display:flex;align-items:center;gap:6px;font-weight:700;font-size:22px;letter-spacing:-.5px}.lgi{background:var(--rd);color:#fff;border-radius:8px;width:30px;height:21px;display:grid;place-items:center;font-size:11px}
+.l{display:flex;align-items:center;gap:8px;min-width:200px}.r{display:flex;align-items:center;gap:6px;min-width:150px;justify-content:flex-end}
+.sr{flex:1;max-width:640px;display:flex;height:40px;border:1px solid var(--bd);border-radius:40px;overflow:hidden;background:var(--bg)}
+.sr:focus-within{border-color:var(--bl)}.sr input{flex:1;min-width:0;border:0;background:transparent;color:var(--tx);padding:0 16px;font:inherit;outline:0}
+.sr button{border:0;border-left:1px solid var(--bd);background:var(--sf);width:56px}
+.av{width:32px;height:32px;border-radius:50%;background:#8e24aa;color:#fff;display:grid;place-items:center;font-weight:500}
+#pg{position:fixed;top:calc(56px + env(safe-area-inset-top,0px));left:0;height:3px;background:var(--rd);z-index:22;transition:width .4s}
+#sd{position:fixed;top:calc(56px + env(safe-area-inset-top,0px));left:0;bottom:0;width:224px;padding:8px 12px;overflow:auto;background:var(--bg);z-index:10}
+.si{display:flex;align-items:center;gap:20px;width:100%;height:40px;padding:0 12px;border:0;border-radius:10px;background:transparent;text-align:left}.si:hover{background:var(--s2)}.si.on{background:var(--s2);font-weight:500}
+.si i{font-style:normal;font-size:19px;width:24px;text-align:center}.sp{height:1px;background:var(--bd);margin:10px 0}.sh{color:var(--mu);padding:6px 12px;font-weight:500}
+body.mini #sd{width:72px;padding:8px 4px}body.mini .si{flex-direction:column;gap:3px;height:62px;justify-content:center;padding:0;font-size:10px;text-align:center}body.mini .sp,body.mini .sh{display:none}
+#mc{margin-left:224px;padding-top:calc(56px + env(safe-area-inset-top,0px));min-height:100vh}body.mini #mc{margin-left:72px}
+#cb{position:sticky;top:calc(56px + env(safe-area-inset-top,0px));z-index:9;background:var(--bg);display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 20px}
+.ch{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none}.ch button{white-space:nowrap;border:0;border-radius:8px;background:var(--s2);padding:7px 13px;font-weight:500}.ch button.on{background:var(--tx);color:var(--bg)}
+.zc{display:flex;align-items:center;gap:4px;color:var(--mu);white-space:nowrap}.zc button{border:0;background:var(--s2);border-radius:18px;height:32px;min-width:32px;padding:0 10px;font-weight:500}
+h2.pt{margin:6px 20px 0;font-size:22px}
+#champ{margin:4px 20px 8px;padding:12px 16px;border-radius:12px;background:var(--sf);display:flex;gap:12px;align-items:center;font-size:18px;font-weight:500}
+.live{background:var(--rd);color:#fff;border-radius:4px;padding:2px 7px;font-size:12px;font-weight:700;letter-spacing:.5px}
+#sc{overflow:auto;padding:0 20px 30px}
+#cv{position:relative;width:1480px;height:940px;transform-origin:0 0}
+.pn{position:absolute;top:40px;height:640px;width:196px;background:var(--sf);border-radius:16px}
+.hdg{position:absolute;width:212px;font-weight:700;font-size:17px;line-height:1.2}.hdg small{display:block;color:var(--mu);font-weight:400;font-size:13px;margin-top:2px}
+.hdg.c{text-align:center}.cap{position:absolute;left:636px;font-weight:700;letter-spacing:2px;color:var(--rd);font-size:12px}
+.m{position:absolute;width:176px;height:62px;background:var(--bg);border:1px solid var(--bd);border-radius:10px;overflow:hidden;box-shadow:0 1px 3px #0003;transition:opacity .2s,box-shadow .2s}
+.m:hover{box-shadow:0 4px 14px #0004}.m.dim{opacity:.18}.m.hit{outline:2px solid var(--rd);outline-offset:1px;z-index:3}
+.m.gf{width:196px;border:2px solid var(--rd)}
+.mh{height:16px;display:flex;justify-content:space-between;align-items:center;padding:0 8px;background:var(--s2);color:var(--mu);font-size:11px;font-weight:500}.mh .bo{cursor:pointer;color:var(--bl);font-weight:700}
+.rw{height:23px;display:flex;align-items:center;gap:4px;padding:0 4px 0 8px}.rw+.rw{border-top:1px solid var(--bd)}
+.rw.w{background:var(--wn);box-shadow:inset 3px 0 var(--bl);font-weight:700}.rw.l{opacity:.5}
+.rw>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ph{color:var(--mu);font-style:italic;font-weight:400}
+input.nm{flex:1;min-width:0;border:0;background:transparent;color:inherit;font:inherit;padding:0;height:20px;border-radius:4px}input.nm:hover{background:var(--sf)}input.nm:focus{background:var(--sf);outline:2px solid var(--bl)}
+input::placeholder{color:var(--mu);opacity:1}
+.ok{width:17px;height:17px;border-radius:50%;border:1px solid var(--bd);background:transparent;font-size:10px;line-height:1;padding:0;color:var(--mu)}.ok:hover{background:var(--bl);color:#fff;border-color:var(--bl)}
+input.sc{width:28px;height:19px;text-align:center;background:var(--sf);border:1px solid var(--bd);color:var(--tx);border-radius:5px;font:inherit;font-size:12px;padding:0;-moz-appearance:textfield}
+input.sc::-webkit-outer-spin-button,input.sc::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+svg{position:absolute;left:0;top:0;pointer-events:none}.ln{fill:none;stroke-width:2;opacity:.28}.ln.w{stroke:var(--rd)}.ln.l{stroke:var(--bl);stroke-dasharray:6 4}.ln.on{opacity:1}
+.jk{position:absolute;left:0;top:724px;width:590px;background:var(--sf);border-radius:16px;padding:14px 20px}.jk h3{margin:0 0 6px;font-size:16px}.jk ul{margin:0;padding-left:18px;color:var(--mu)}.jk li{margin:3px 0}
+.gd{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px 16px;padding:8px 20px 40px}
+.th{position:relative;aspect-ratio:16/9;border-radius:12px;display:grid;place-items:center;color:#fff;font-size:44px;font-weight:700;overflow:hidden}
+.th b{position:absolute;right:8px;bottom:8px;background:#000c;border-radius:4px;padding:1px 6px;font-size:12px;font-weight:500}
+.th.out{filter:grayscale(1) brightness(.6)}.tc{display:flex;gap:10px;margin-top:10px}.tc .av{flex:none;background:var(--s2);color:var(--tx);font-size:12px}
+input.tn{width:100%;border:0;background:transparent;color:var(--tx);font:500 16px "Roboto",Arial,sans-serif;padding:0;border-bottom:1px solid transparent}input.tn:focus{outline:0;border-bottom-color:var(--bl)}
+.mt{color:var(--mu);font-size:13px}.mt.g{color:#2ba640}.mt.x{color:#e5484d}
+.ls{padding:0 20px 40px;max-width:980px}.ls h3{margin:18px 0 8px;font-size:17px}
+.it{display:flex;gap:14px;align-items:center;padding:8px;border-radius:12px}.it:hover{background:var(--sf)}
+.it .th{width:168px;flex:none;font-size:22px;background:linear-gradient(135deg,#c00,#600)}.it .th.lb{background:linear-gradient(135deg,#065fd4,#0a2a66)}
+.it .tt{font-weight:500;font-size:16px}.bg{display:inline-block;border-radius:6px;padding:2px 8px;background:var(--s2);font-size:12px;font-weight:500;margin-right:6px}
+#md{position:fixed;inset:0;background:#0009;display:grid;place-items:center;z-index:50}#md[hidden]{display:none}
+.bx{background:var(--bg);border-radius:16px;padding:22px;max-width:380px;width:90%;box-shadow:0 8px 30px #0006}.bx p{margin:0 0 18px;font-size:16px}.bx div{display:flex;gap:8px;justify-content:flex-end}
+.bx button{border:0;border-radius:18px;padding:8px 16px;background:var(--s2);font-weight:500}.bx button.y{background:var(--rd);color:#fff}
+button:focus-visible{outline:2px solid var(--bl);outline-offset:1px}
+@media(max-width:900px){#sd{display:none}#mc,body.mini #mc{margin-left:0}.l{min-width:0}.lg b,.r{display:none}}
+</style></head><body class="mini">
+<header id="hd"><div class="l"><button class="ib" data-a="mn" aria-label="Menu">☰</button><div class="lg"><b>ML Bracket</b></div></div>
+<div class="sr"><input id="q" placeholder="Cari tim atau pertandingan" aria-label="Cari"><button data-a="qx" aria-label="Hapus">✕</button></div>
+<div class="r"><button class="ib" data-a="th" aria-label="Ganti tema">🌓</button><div class="av">M</div></div></header>
+<div id="pg"></div>
+<aside id="sd"><button class="si" data-v="bagan"><i>🏆</i>Bagan</button><button class="si" data-v="tim"><i>👥</i>Tim</button><button class="si" data-v="hasil"><i>📋</i>Hasil</button>
+<div class="sp"></div><div class="sh">Pengaturan</div><button class="si" data-a="shuf"><i>🔀</i>Acak seed</button><button class="si" data-a="rs"><i>↺</i>Reset skor</button><button class="si" data-a="ra"><i>🗑️</i>Reset semua</button></aside>
+<main id="mc"><div id="cb"></div><div id="champ" hidden></div><div id="vw"></div></main>
+<div id="md" hidden></div>
+<script>
+const W=176,H=62,CW=1480,CH=940,M=[];
+const S=(k,i)=>({t:"s",k,i}),Wn=m=>({t:"w",m}),Ln=m=>({t:"l",m});
+const add=(id,x,y,bo,A,B)=>M.push({id,x,y,bo,A,B});
+for(let i=0;i<6;i++)add("KO1-"+(i+1),0,56+(i+1)*78,1,S("ko",2*i),S("ko",2*i+1));
+for(let j=0;j<8;j++){const A=j==0?S("gt",0):j==7?S("gt",8):S("gt",j+1),B=j==0?S("gt",1):j==7?S("gt",9):Wn("KO1-"+j);add("16B-"+(j+1),212,56+j*78,1,A,B)}
+for(let k=0;k<4;k++)add("8B-"+(k+1),424,95+156*k,1,Wn("16B-"+(2*k+1)),Wn("16B-"+(2*k+2)));
+add("UBS-1",636,173,3,Wn("8B-1"),Wn("8B-2"));add("UBS-2",636,485,3,Wn("8B-3"),Wn("8B-4"));add("UBF",848,329,3,Wn("UBS-1"),Wn("UBS-2"));
+add("LBR1-1",636,770,3,Ln("8B-1"),Ln("8B-2"));add("LBR1-2",636,850,3,Ln("8B-3"),Ln("8B-4"));
+add("LBS-1",848,770,3,Wn("LBR1-1"),Ln("UBS-2"));add("LBS-2",848,850,3,Wn("LBR1-2"),Ln("UBS-1"));
+add("LBP",1060,810,3,Wn("LBS-1"),Wn("LBS-2"));add("LBF",1272,810,3,Wn("LBP"),Ln("UBF"));add("GF",1262,520,5,Wn("UBF"),Wn("LBF"));
+const by={};M.forEach(m=>by[m.id]=m);
+const HD=[[-6,2,"Knockout Pertama","12 Tim · BO1"],[206,2,"Babak 16 Besar","16 Tim · BO1"],[418,2,"8 Besar","Penentuan Upper &amp; Lower · BO1"],[630,112,"Upper Bracket Semifinal","UBS-1, UBS-2 · BO3"],[842,268,"Upper Bracket Final","1 match · BO3"],[1226,462,"Grand Final","BO5 · Flawless Pick, Global Ban"],[630,728,"LB Round 1","BO3"],[842,728,"LB Semifinal","BO3"],[1054,768,"LB Penentuan","BO3"],[1266,768,"LB Final","BO3"]];
+const grp=m=>m.id.startsWith("KO")?"KO":m.id.startsWith("16B")?"16B":m.id.startsWith("8B")?"8B":m.id.startsWith("UB")?"UB":m.id.startsWith("LB")?"LB":"GF";
+const CH_=[["all","Semua"],["KO","Knockout"],["16B","16 Besar"],["8B","8 Besar"],["UB","Upper Bracket"],["LB","Lower Bracket"],["GF","Grand Final"]];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let st=(()=>{const d={ko:Array(12).fill(""),gt:Array(10).fill(""),sc:{},bo:{},z:1,zm:0,th:""};try{const s=JSON.parse(localStorage.getItem("mlyt")||"null");if(s)Object.assign(d,s)}catch(e){}return d})();
+let view="bagan",flt="all",q="";
+const save=()=>{try{localStorage.setItem("mlyt",JSON.stringify(st))}catch(e){}};
+const boOf=m=>st.bo[m.id]||m.bo,need=m=>(boOf(m)+1)/2;
+function res(m){const r=st.sc[m.id];if(!r||r.a===""||r.b==="")return null;const a=+r.a,b=+r.b;if(a==b||Math.max(a,b)<need(m))return null;return a>b?{w:0,l:1}:{w:1,l:0}}
+function team(r){if(r.t=="s"){const v=(st[r.k][r.i]||"").trim();return{n:v||(r.k=="ko"?"Tim "+(r.i+1):"Golden Ticket "+(r.i+1)),seed:1}}
+const m=by[r.m],o=res(m);if(!o)return{n:(r.t=="w"?"Pemenang ":"Kalah ")+m.id,ph:1};return team((r.t=="w"?o.w:o.l)?m.B:m.A)}
+function clearDown(id){M.forEach(m=>{if(m.A.m==id||m.B.m==id){delete st.sc[m.id];clearDown(m.id)}})}
+function setSc(id,side,v){const m=by[id],b=JSON.stringify(res(m)),r=st.sc[id]||{a:"",b:""};r[side]=v===""?"":Math.max(0,Math.min(need(m),Math.floor(+v||0)));st.sc[id]=r;if(JSON.stringify(res(m))!=b)clearDown(id)}
+function status(k,i){let m=M.find(x=>[x.A,x.B].some(r=>r.t=="s"&&r.k==k&&r.i==i)),side=m.A.t=="s"&&m.A.k==k&&m.A.i==i?0:1;
+for(;;){const o=res(m);if(!o)return{s:"play",t:"Menunggu di "+m.id};const t=side==o.w?"w":"l",nx=M.find(x=>[x.A,x.B].some(r=>r.t==t&&r.m==m.id));
+if(!nx)return t=="w"?{s:"ok",t:"🏆 Juara"}:{s:"out",t:"Tersingkir di "+m.id};side=(nx.A.t==t&&nx.A.m==m.id)?0:1;m=nx}}
+function row(m,ref,side,o){const T=team(ref),r=st.sc[m.id]||{a:"",b:""},c=o?(o.w==(side=="a"?0:1)?"w":"l"):"";
+const nm=ref.t=="s"?`<input class="nm" data-k="${ref.k}" data-i="${ref.i}" value="${esc(st[ref.k][ref.i]||"")}" placeholder="${esc(T.n)}" maxlength="22" aria-label="Nama ${esc(T.n)}">`:`<span class="${T.ph?"ph":""}" title="${esc(T.n)}">${esc(T.n)}</span>`;
+return `<div class="rw ${c}">${nm}<button class="ok" data-m="${m.id}" data-s="${side}" title="Tandai menang" aria-label="Tandai menang">✓</button><input class="sc" type="number" min="0" max="${need(m)}" data-m="${m.id}" data-s="${side}" value="${r[side]}" aria-label="Skor"></div>`}
+function path(m,ref,slot){const s=by[ref.m],ty=m.y+(slot?50:28);
+if(m.id=="GF"&&ref.m=="LBF"){const x=m.x+m.x*0+98;return `<path class="ln w ${res(s)?"on":""}" d="M${s.x+W/2} ${s.y}V${m.y+H}"/>`}
+const sx=s.x+W,sy=s.y+H/2;let mx=m.x-(ref.t=="w"?22:12);if(m.id=="GF")mx=m.x-12;if(m.id=="LBF"&&ref.t=="l")mx=m.x-30;
+return `<path class="ln ${ref.t} ${res(s)?"on":""}" d="M${sx} ${sy}H${mx}V${ty}H${m.x}"/>`}
+const nameOf=m=>[team(m.A).n,team(m.B).n];
+function bagan(){const ql=q.toLowerCase();let h=[0,212,424].map(x=>`<div class="pn" style="left:${x-10}px"></div>`).join("");
+h+=`<div class="cap" style="top:76px">UPPER BRACKET</div><div class="cap" style="top:706px">LOWER BRACKET</div>`;
+HD.forEach(x=>h+=`<div class="hdg" style="left:${x[0]}px;top:${x[1]}px">${x[2]}<small>${x[3]}</small></div>`);
+h+=`<svg width="${CW}" height="${CH}">${M.map(m=>[["A",0],["B",1]].map(([k,s])=>m[k].t!="s"?path(m,m[k],s):"").join("")).join("")}</svg>`;
+M.forEach(m=>{const o=res(m),hit=ql&&(m.id.toLowerCase().includes(ql)||nameOf(m).some(n=>n.toLowerCase().includes(ql))),dim=(flt!="all"&&grp(m)!=flt)||(ql&&!hit);
+h+=`<div class="m${m.id=="GF"?" gf":""}${dim?" dim":""}${hit?" hit":""}" style="left:${m.x}px;top:${m.y}px"><div class="mh"><span>${m.id}</span><span class="bo" data-b="${m.id}" title="Ubah format">BO${boOf(m)}</span></div>${row(m,m.A,"a",o)}${row(m,m.B,"b",o)}</div>`});
+h+=`<div class="jk"><h3>Juknis</h3><ul><li>Format BO1 / BO3 / BO5</li><li>Flawless Pick: hero yang sudah dipakai tidak boleh dipakai lagi oleh tim yang sama dalam satu series</li><li>Maksimal pause 2x5 menit per tim per match</li><li>Toleransi 10 menit untuk walkover (WO)</li><li>Keputusan referee mutlak</li></ul></div>`;
+return `<div id="sc"><div id="cv" style="transform:scale(${st.z});margin:0 ${CW*st.z-CW}px ${CH*st.z-CH}px 0">${h}</div></div>`}
+const hue=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h};
+function tim(){const ql=q.toLowerCase(),L=[];["ko","gt"].forEach(k=>st[k].forEach((_,i)=>L.push([k,i])));
+return `<h2 class="pt">Daftar Tim</h2><div class="gd">${L.map(([k,i])=>{const n=team(S(k,i)).n,s=status(k,i);if(ql&&!n.toLowerCase().includes(ql))return"";const hh=hue(n);
+return `<div><div class="th ${s.s=="out"?"out":""}" style="background:linear-gradient(135deg,hsl(${hh} 70% 45%),hsl(${(hh+50)%360} 70% 25%))">${esc(n.slice(0,2).toUpperCase())}<b>${k=="ko"?"Knockout":"Golden Ticket"}</b></div><div class="tc"><div class="av">${esc(n.slice(0,1).toUpperCase())}</div><div style="flex:1;min-width:0"><input class="nm tn" data-k="${k}" data-i="${i}" value="${esc(st[k][i]||"")}" placeholder="${esc(n)}" maxlength="22" aria-label="Nama tim"><div class="mt ${s.s=="ok"?"g":s.s=="out"?"x":""}">${s.t}</div></div></div></div>`}).join("")}</div>`}
+function hasil(){const ql=q.toLowerCase(),f=m=>!ql||m.id.toLowerCase().includes(ql)||nameOf(m).some(n=>n.toLowerCase().includes(ql));
+const it=m=>{const n=nameOf(m),o=res(m),r=st.sc[m.id]||{a:"",b:""};return `<div class="it"><div class="th ${grp(m)=="LB"?"lb":""}">${m.id}</div><div><div class="tt">${esc(n[0])} vs ${esc(n[1])}</div><div class="mt"><span class="bg">BO${boOf(m)}</span>${o?"Skor "+r.a+" - "+r.b+" · Menang: "+esc(n[o.w]):"Skor belum diisi"}</div></div></div>`};
+const rdy=M.filter(m=>!res(m)&&!team(m.A).ph&&!team(m.B).ph&&f(m)),dn=M.filter(m=>res(m)&&f(m));
+return `<h2 class="pt">Hasil Pertandingan</h2><div class="ls"><h3><span class="live">SIAP MAIN</span> ${rdy.length} pertandingan</h3>${rdy.map(it).join("")||'<div class="mt">Tidak ada.</div>'}<h3>Selesai (${dn.length})</h3>${dn.map(it).join("")||'<div class="mt">Belum ada hasil.</div>'}</div>`}
+function render(){document.querySelectorAll("#sd [data-v]").forEach(b=>b.classList.toggle("on",b.dataset.v==view));
+const done=M.filter(res).length;document.getElementById("pg").style.width=done/M.length*100+"%";
+document.getElementById("cb").innerHTML=view=="bagan"?`<div class="ch">${CH_.map(c=>`<button data-c="${c[0]}" class="${flt==c[0]?"on":""}">${c[1]}</button>`).join("")}</div><div class="zc"><span>${done}/${M.length} selesai</span><button data-a="zo">−</button><span>${Math.round(st.z*100)}%</span><button data-a="zi">+</button><button data-a="zf">Pas layar</button></div>`:`<div class="mt">${done}/${M.length} pertandingan selesai</div>`;
+const g=res(by.GF),c=document.getElementById("champ");if(g){c.hidden=false;c.innerHTML=`<span class="live">JUARA</span>🏆 ${esc(team(g.w?by.GF.B:by.GF.A).n)}`}else c.hidden=true;
+document.getElementById("vw").innerHTML={bagan,tim,hasil}[view]();
+document.documentElement.dataset.theme=st.th}
+function fit(x){const a=document.getElementById("mc").clientWidth-40;st.z=x?Math.max(.4,Math.min(1.6,a/CW)):1.2}
+function ask(t,fn){const d=document.getElementById("md");d.hidden=false;d.innerHTML=`<div class="bx"><p>${t}</p><div><button data-n>Batal</button><button class="y" data-y>Ya</button></div></div>`;d.onclick=e=>{if(e.target.dataset.y!==undefined){d.hidden=true;fn()}else if(e.target.dataset.n!==undefined||e.target===d)d.hidden=true}}
+document.addEventListener("change",e=>{const t=e.target;if(t.classList.contains("nm")){st[t.dataset.k][t.dataset.i]=t.value.trim()}else if(t.classList.contains("sc")){setSc(t.dataset.m,t.dataset.s,t.value)}else return;save();render()});
+document.addEventListener("click",e=>{const t=e.target.closest("button,.bo");if(!t)return;const a=t.dataset.a;
+if(t.classList.contains("ok")){const m=by[t.dataset.m],s=t.dataset.s,o=s=="a"?"b":"a";setSc(m.id,s,need(m));const r=st.sc[m.id];if(r[o]===""||+r[o]>=need(m))r[o]=0;save();render()}
+else if(t.dataset.b){const m=by[t.dataset.b],c=[1,3,5];st.bo[m.id]=c[(c.indexOf(boOf(m))+1)%3];delete st.sc[m.id];clearDown(m.id);save();render()}
+else if(t.dataset.v){view=t.dataset.v;render();scrollTo(0,0)}else if(t.dataset.c){flt=t.dataset.c;render()}
+else if(a=="mn")document.body.classList.toggle("mini");else if(a=="th"){st.th=document.documentElement.dataset.theme=="dark"||(!st.th&&matchMedia("(prefers-color-scheme:dark)").matches)?"light":"dark";save();render()}
+else if(a=="qx"){q="";document.getElementById("q").value="";render()}
+else if(a=="zo"||a=="zi"){st.z=Math.max(.4,Math.min(1.6,st.z+(a=="zi"?.1:-.1)));st.zm=1;save();render()}else if(a=="zf"){st.zm=1;fit(1);save();render()}
+else if(a=="shuf")ask("Acak posisi semua nama tim? Skor akan direset.",()=>{const x=[...st.ko,...st.gt];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}st.ko=x.slice(0,12);st.gt=x.slice(12);st.sc={};save();render()});
+else if(a=="rs")ask("Hapus semua skor? Nama tim tetap.",()=>{st.sc={};save();render()});
+else if(a=="ra")ask("Reset semua nama tim, skor, dan format BO?",()=>{st.ko=Array(12).fill("");st.gt=Array(10).fill("");st.sc={};st.bo={};save();render()})});
+document.getElementById("q").oninput=e=>{q=e.target.value.trim();render()};
+addEventListener("resize",()=>{if(!st.zm){fit();render()}});
+if(innerWidth>1500)document.body.classList.remove("mini");if(!st.zm)fit();render();
+</script></body></html>
